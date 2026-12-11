@@ -1,0 +1,142 @@
+/* Capa de diseño (criterios Hallmark): ficha técnica de planta. Montserrat (la letra del logo),
+   azul noche + cobre, líneas finas en vez de cajas, sin rótulos en mayúsculas.
+   Se carga al final: quitar su <link> devuelve el diseño anterior. */
+@font-face{font-family:"Montserrat";src:url("../fuentes/montserrat.woff2") format("woff2");font-weight:100 900;font-display:swap}
+
+:root{
+  --titulo:"Montserrat",var(--body);
+  --cond:"Montserrat",var(--body);
+  --display:"Montserrat",var(--body);
+  --regla:#d8d0c4;
+  --regla-n:rgba(255,255,255,.16);
+  --panel:rgba(11,20,40,.9);
+  --papel:#fbfaf8;
+  --cobre-claro:#ffab6b;
+  --texto-n:#c9d3e6;
+}
+
+/* ---------- títulos ---------- */
+section.bloque h2,html.android section.bloque h2,section.bloque.contacto h2,.p404 h1{font:700 clamp(2rem,4.4vw,3.25rem)/1.08 var(--titulo);letter-spacing:-.028em;text-transform:none;max-width:18ch;overflow-wrap:break-word;min-width:0}
+section.bloque h3,ol.pasos h3,.punto h3{font-family:var(--titulo);font-weight:700;letter-spacing:-.012em}
+section.bloque>.wrap .etiqueta{display:none}
+section.bloque .lead{font-size:1.125rem;line-height:1.65}
+.btn{font-weight:600;font-size:1rem;letter-spacing:-.005em;border-radius:4px}
+.barra .btn{font-size:.9375rem}
+
+/* ---------- escena: paneles sólidos, texto a la izquierda ---------- */
+.vivo .cap .cap-card,.vivo .cap.claro .cap-card{background:var(--panel);backdrop-filter:none;-webkit-backdrop-filter:none;border:0;border-radius:6px;box-shadow:0 24px 60px -20px rgba(3,8,20,.6);color:var(--papel);padding:28px 30px 30px;width:min(520px,calc(100% - 40px))}
+.vivo .cap h2,.vivo .cap.claro h2,html.android .vivo .cap h2{font:700 clamp(28px,3.5vw,44px)/1.08 var(--titulo);letter-spacing:-.028em;text-transform:none;color:var(--papel);margin-top:12px;max-width:16ch}
+.vivo .cap .cap-card p,.vivo .cap.claro .cap-card p{color:var(--texto-n);line-height:1.6}
+.vivo .cap .cap-n,html.android .vivo .cap .cap-n{font:700 15px var(--titulo);color:var(--cobre-claro);letter-spacing:0;margin-right:10px}
+.vivo .cap .cap-card .etiqueta{font:500 15px var(--titulo);letter-spacing:0;text-transform:none;color:var(--texto-n)}
+.vivo .cap .cap-card .btn.solido{background:var(--cu);border-color:var(--cu);color:var(--papel)}
+.vivo .cap .cap-card .btn.solido:hover{background:var(--cu-bright);border-color:var(--cu-bright)}
+.vivo .cap .cap-card .btn.borde{background:transparent;border:1px solid rgba(255,255,255,.5);color:var(--papel)}
+.vivo .cap .cap-card .btn.borde:hover{background:rgba(255,255,255,.1)}
+.vivo .cap[data-cap="6"] .cap-card .btn.borde{border:0;color:var(--cobre-claro)}
+
+/* lectura de cifras */
+.vivo .cap .lect,.vivo .cap.claro .lect{background:var(--panel);backdrop-filter:none;-webkit-backdrop-filter:none;border:0;border-radius:6px;padding:14px 18px 14px;box-shadow:0 18px 40px -18px rgba(3,8,20,.6);color:var(--papel)}
+.vivo .lect .lect-eti,.vivo .cap.claro .lect-eti{font:500 13px var(--titulo);letter-spacing:0;text-transform:none;color:var(--texto-n)}
+.vivo .lect .lect-num,.vivo .cap.claro .lect-num,html.android .vivo .lect .lect-num{font:700 clamp(40px,5.6vw,76px)/1.02 var(--titulo);letter-spacing:-.04em;color:var(--papel);text-shadow:none}
+.vivo .cap .lect-lista,.vivo .cap.claro .lect-lista,.vivo .cap.claro .lect-ley,.vivo .lect-ley{color:var(--papel)}
+.vivo .lect-ley b,html.android .vivo .lect-ley b{font-family:var(--titulo);font-weight:700;color:var(--cobre-claro)}
+.vivo .lect .lect-nota,.vivo .cap.claro .lect-nota{color:rgba(255,255,255,.66)}
+.vivo .hud-top{letter-spacing:0;text-transform:none;font-weight:500}
+.vivo .hud-cap,html.android .vivo .hud-cap{font:600 13px var(--titulo);letter-spacing:0}
+.rail button::after{letter-spacing:0;text-transform:none;font-family:var(--titulo);font-weight:600}
+.vivo .diag-k{letter-spacing:.02em;text-transform:none}
+.vivo .diag-t,html.android .vivo .diag-t{font-weight:800;letter-spacing:-.03em;font-size:clamp(38px,10vw,150px)}
+
+/* ---------- quiénes somos ---------- */
+section.bloque.noche-sec::before{height:3px;transform:none;left:0;right:0;background:var(--cu-bright)}
+.puntos{gap:0}
+.punto{border:0;border-top:1px solid var(--regla-n);border-radius:0;background:none;padding:22px 0;grid-template-columns:40px 1fr}
+.punto:last-child{border-bottom:1px solid var(--regla-n)}
+.punto .ico{width:26px;height:26px;color:var(--cobre-claro)}
+
+/* ---------- servicios: tres columnas separadas por líneas ---------- */
+.tarjetas{gap:48px 40px}
+.tarjeta{background:none;border:0;border-top:2px solid var(--noche);border-radius:0;box-shadow:none;padding:22px 0 0;gap:14px}
+.tarjeta:hover,html.rv-on .rv.in.tarjeta:hover{box-shadow:none;transform:none}
+.tarjeta .ico-lg{width:30px;height:30px;padding:0;background:none;border-radius:0;margin:0}
+.tarjeta h3{font-size:1.3125rem;line-height:1.25}
+.mini{background:none;border-radius:0;padding:0;gap:0}
+.mini li{grid-template-columns:28px 1fr;padding:11px 0;border-top:1px solid var(--regla);font-weight:500}
+.mini li::before{width:auto;height:auto;display:block;background:none;color:var(--cu-ink);font:700 .875rem/1.5 var(--titulo)}
+.tarjeta .ejemplo{border-top:1px solid var(--regla)}
+.tira{margin-top:56px;gap:24px 40px}
+.tira>div{background:none;border:0;border-radius:0;border-top:1px solid var(--regla);padding:20px 0 0}
+
+/* ---------- pasos: una secuencia numerada ---------- */
+ol.pasos{gap:40px}
+ol.pasos li{display:block;background:none;border:0;border-radius:0;box-shadow:none;padding:16px 0 0;border-top:1px solid var(--regla)}
+ol.pasos li::before{display:block;width:auto;height:auto;background:none;box-shadow:none;border-radius:0;color:var(--cu);font:300 3.25rem/1 var(--titulo);letter-spacing:-.04em;margin-bottom:16px}
+ol.pasos h3{font-size:1.125rem}
+ol.pasos h3 .ico{display:none}
+ol.pasos p{margin-top:6px;font-size:1rem}
+@media(min-width:640px){ol.pasos{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){ol.pasos{grid-template-columns:repeat(3,1fr)}}
+
+/* ---------- requisitos ---------- */
+.lista{background:none;border:0;border-radius:0;box-shadow:none;padding:0;gap:0;border-top:2px solid var(--noche)}
+.lista li{padding:18px 0;border-bottom:1px solid var(--regla);font-size:1.0625rem}
+
+/* ---------- planta: la cifra manda ---------- */
+.cifra{background:none;color:var(--noche);border:0;border-top:2px solid var(--noche);border-radius:0;box-shadow:none;padding:18px 0 0}
+.cifra b,html.android .cifra b{font:800 clamp(4rem,11vw,8.5rem)/.95 var(--titulo);letter-spacing:-.055em;color:var(--cu)}
+.cifra span{display:block;margin-top:10px;color:var(--ink2);font-size:1.125rem}
+
+/* ---------- preguntas: título a un lado, respuestas al otro ---------- */
+.faq{gap:0;border-top:2px solid var(--noche)}
+.faq details{background:none;border:0;border-bottom:1px solid var(--regla);border-radius:0;box-shadow:none}
+.faq details:hover{box-shadow:none}
+.faq details[open]{border-color:var(--cu)}
+.faq summary{padding:20px 0;border-radius:0;font-family:var(--titulo);font-weight:600}
+.faq .resp{padding:0 0 22px;max-width:62ch}
+@media(min-width:900px){
+  #preguntas>.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:64px;align-items:start}
+  #preguntas .intro{margin:0;position:sticky;top:calc(var(--hbar) + 32px)}
+}
+
+/* ---------- contacto y pie ---------- */
+.contacto{background:var(--noche)}
+.contacto::before{display:none}
+.contacto .btn.solido{box-shadow:none;border-color:var(--cu)}
+.pie{border-top:1px solid var(--regla-n)}
+
+/* ---------- celular ---------- */
+@media(max-width:759px){
+  .vivo .cap .cap-card,.vivo .cap.claro .cap-card{padding:18px 18px 20px;width:calc(100% - 44px);left:12px}
+  .vivo .cap h2,.vivo .cap.claro h2,html.android .vivo .cap h2{font-size:clamp(22px,6.6vw,32px);margin-top:8px}
+  .vivo .lect .lect-num,.vivo .cap.claro .lect-num,html.android .vivo .lect .lect-num{font-size:clamp(30px,10vw,46px)}
+  .vivo .cap .lect{padding:10px 12px}
+}
+@media(orientation:landscape) and (max-height:480px){
+  .vivo .cap .cap-card,.vivo .cap.claro .cap-card{padding:12px 16px 14px}
+  .vivo .cap h2,.vivo .cap.claro h2,html.android .vivo .cap h2{font-size:clamp(20px,6.4vh,28px);margin-top:4px;max-width:22ch}
+  .vivo .lect .lect-num,.vivo .cap.claro .lect-num{font-size:clamp(26px,10vh,44px)}
+}
+
+.vivo .hud-top .ilus{flex:0 1 auto;background:var(--panel);color:var(--texto-n);box-shadow:none;border-radius:4px;padding:4px 10px}
+.vivo .hud-top .hud-cap{background:var(--panel);color:var(--papel);box-shadow:none;border-radius:4px;padding:4px 10px}
+.cifra b,html.android .cifra b{white-space:nowrap;font-size:clamp(3.5rem,8.4vw,7rem)}
+
+/* ---------- portada: la escena manda. Sin caja ni botones que salten el recorrido;
+   solo el logo, la frase y la invitación a bajar ---------- */
+html.vivo .cap.cap-hero::before{content:"";position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(180deg,transparent,rgba(8,14,30,.55) 55%,rgba(8,14,30,.78));pointer-events:none}
+html.vivo .cap.cap-hero .cap-card{left:50%;bottom:calc(104px + env(safe-area-inset-bottom,0px));width:min(900px,calc(100% - 56px));transform:translate(-50%,20px);translate:none;background:none;box-shadow:none;border:0;padding:0;text-align:center;max-height:none}
+html.vivo .cap.cap-hero.on .cap-card{transform:translate(-50%,0);pointer-events:none}
+html.vivo .cap.cap-hero h1,html.android.vivo .cap.cap-hero h1{font:700 clamp(25px,4vw,50px)/1.14 var(--titulo);letter-spacing:-.03em;text-transform:none;color:var(--papel);max-width:none;margin:0;text-shadow:0 2px 18px rgba(5,10,24,.55)}
+html.vivo .cap.cap-hero h1 em{display:block;font-style:normal;color:var(--cobre-claro)}
+html.vivo .cap.cap-hero .lead,html.vivo .cap.cap-hero .acciones{display:none}
+html.vivo .cap.cap-hero .desliza{display:flex;flex-direction:column;align-items:center;gap:6px;position:absolute;top:auto;left:0;right:0;width:auto;margin:0;bottom:calc(46px + env(safe-area-inset-bottom,0px));transform:none;translate:none;opacity:1;font:600 14px var(--titulo);letter-spacing:0;text-transform:none;color:var(--papel)}
+html.vivo .cap.cap-hero .desliza i{display:block;position:static;width:10px;height:10px;margin:0;border:solid var(--cobre-claro);border-width:0 2px 2px 0;background:none;rotate:45deg;animation:bajar 1.6s ease-in-out infinite}
+html.vivo .cap.cap-hero:not(.on) .desliza{opacity:0}
+@keyframes bajar{50%{transform:translate(4px,4px)}}
+@media(prefers-reduced-motion:reduce){html.vivo .cap.cap-hero .desliza i{animation:none}}
+@media(orientation:landscape) and (max-height:480px){
+  html.vivo .cap.cap-hero .cap-card{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  html.vivo .cap.cap-hero h1{font-size:clamp(18px,6.4vh,28px)}
+  html.vivo .cap.cap-hero .desliza{bottom:calc(38px + env(safe-area-inset-bottom,0px));gap:2px;font-size:12px}
+}

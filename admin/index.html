@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="../img/favicon.svg?v=8">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png?v=8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' https://*.supabase.co; img-src 'self' data: blob:; style-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'; frame-src 'none'">
+<title>ACUPEX · Panel interno del equipo</title>
+<link rel="stylesheet" href="../portal/css/portal.css?v=20261227">
+<link rel="stylesheet" href="css/admin.css?v=20261227">
+</head>
+<body>
+<header class="barra">
+  <a class="marca" href="./" aria-label="ACUPEX"><img class="marca-logo" src="../img/logo-acupex-corto.svg?v=8" width="114" height="32" alt=""><small>Panel interno</small></a>
+  <div class="barra-der">
+    <div id="usuario" class="usuario" hidden><span id="usuario-nombre"></span><span id="usuario-rol" class="rol"></span><button id="btn-salir" class="salir" type="button">Salir</button></div>
+  </div>
+</header>
+<div id="aviso-demo" class="aviso-demo" hidden></div>
+<main>
+  <div id="msg" class="msg" aria-live="polite" hidden></div>
+
+  <section id="pantalla-login" class="tarjeta angosta" hidden>
+    <h1>Equipo ACUPEX</h1>
+    <p class="menor">Solo personal autorizado.</p>
+    <form id="form-login" novalidate>
+      <label for="usuario-in">Usuario</label>
+      <input id="usuario-in" type="text" autocomplete="username" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="10" required>
+      <p class="ayuda">Tu usuario son las iniciales de TODOS tus nombres y apellidos (por ejemplo, Ana María Soto Rivas = AMSR). No distingue mayúsculas.</p>
+      <label for="clave">Clave</label>
+      <input id="clave" type="password" enterkeyhint="go" autocomplete="current-password" required>
+      <p id="error-login" class="error" role="alert" hidden></p>
+      <button class="primario" type="submit">Continuar</button>
+    </form>
+  </section>
+
+  <section id="pantalla-mfa" class="tarjeta angosta" hidden>
+    <h1>Segundo factor</h1>
+    <div id="enrolar" hidden>
+      <p>Primera vez: escanea este código con tu app autenticadora (Google Authenticator, Authy, 1Password) y escribe el código de 6 dígitos.</p>
+      <img id="qr" class="qr" alt="Código QR para la app autenticadora" width="200" height="200">
+      <p class="menor">Si no puedes escanear, clave manual:</p><p id="secreto" class="sec-cod"></p>
+    </div>
+    <p id="mfa-ayuda" class="menor">Escribe el código de 6 dígitos de tu app autenticadora.</p>
+    <form id="form-mfa" novalidate>
+      <label for="codigo">Código</label>
+      <input id="codigo" inputmode="numeric" pattern="[0-9]*" enterkeyhint="go" autocomplete="one-time-code" maxlength="6" required>
+      <p id="error-mfa" class="error" role="alert" hidden></p>
+      <button class="primario" type="submit">Verificar</button>
+    </form>
+    <button id="mfa-volver" class="enlace" type="button">Volver</button>
+  </section>
+
+  <section id="pantalla-panel" hidden>
+    <nav id="nav" class="nav" aria-label="Secciones"></nav>
+    <div id="vista" tabindex="-1"></div>
+    <p class="atajos"><kbd>/</kbd> buscar · <kbd>g</kbd> + <kbd>c</kbd> <kbd>o</kbd> <kbd>l</kbd> navegar · <kbd>?</kbd> ayuda</p>
+  </section>
+</main>
+<div id="cargando" class="cargando" role="status" hidden><span>Cargando…</span></div>
+<script src="../js/marco.js"></script>
+<script src="../portal/config.js"></script>
+<script src="config.js"></script>
+<script src="../portal/js/catalogo.js"></script>
+<script src="../portal/js/logica.js"></script>
+<script src="../portal/js/programar.js"></script>
+<script src="js/cola.js"></script>
+<script src="js/logica.js"></script>
+<script src="../portal/js/demo_datos.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/api.js"></script>
+<script src="js/calendario.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
